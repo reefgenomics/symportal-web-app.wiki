@@ -31,3 +31,30 @@ The config files for both Supervisor and Nginx can be found at:
 /etc/nginx/conf.d
 /etc/supervisor/conf.d
 ```
+
+## Data display strategies
+Data for The Portal is largely displayed using a combination of [D3.js](https://d3js.org/) and vanilla js operating on a canvas object. We were having problems with [jank](https://developers.google.com/web/fundamentals/performance/rendering/?hl=en) when working only with D3.js via svg objects due to the number of svg nodes were were creating and trying to transition with. Here are a few articles discussing the problem and also some of the viable work arounds:
+
+https://engineering.mongodb.com/post/digging-into-d3-internals-to-eliminate-jank-over-large-data-sets
+https://engineering.mongodb.com/post/d3-round-two-how-to-blend-html5-canvas-with-svg-to-speed-up-rendering/
+https://bocoup.com/blog/d3js-and-canvas
+
+## github setup
+### local dev
+On my local machine where most of this repo's code will be developed I have created a file:
+
+> `sp_flask_launcher.py`
+> ``` python
+> from sp_app import app
+> ```
+
+On my system I have set `FLASK_APP=sp_flask_launcher.py`
+When in the symportal.org directory (base git dir) the development server can be run using:
+```
+$ flask run
+```
+
+The webpage can the be tested at `localhost:5000`
+
+### production
+I have this git repo cloned on the linode server. I have the Gunicorn setup pointing directly at the sp_app module that is part of the repo. As such, when a change is made to the repo origin/master, this can be merged into the linode version (`git fetch` `git merge origin/master`), the Gunicorn reread and then the changes should be seen at symportal.org.
