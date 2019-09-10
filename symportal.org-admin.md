@@ -58,3 +58,7 @@ The webpage can the be tested at `localhost:5000`
 
 ### production
 I have this git repo cloned on the linode server. I have the Gunicorn setup pointing directly at the sp_app module that is part of the repo. As such, when a change is made to the repo origin/master, this can be merged into the linode version (`git fetch` `git merge origin/master`), the Gunicorn reread and then the changes should be seen at symportal.org.
+
+### Flask primer
+This is an excellent primer for flask:
+https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-i-hello-world
