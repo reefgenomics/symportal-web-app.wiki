@@ -36,7 +36,9 @@ The config files for both Supervisor and Nginx can be found at:
 Data for The Portal is largely displayed using a combination of [D3.js](https://d3js.org/) and vanilla js operating on a canvas object. We were having problems with [jank](https://developers.google.com/web/fundamentals/performance/rendering/?hl=en) when working only with D3.js via svg objects due to the number of svg nodes we were creating and trying to transition with. Here are a few articles discussing the problem and also some of the viable work arounds:
 
 https://engineering.mongodb.com/post/digging-into-d3-internals-to-eliminate-jank-over-large-data-sets
+
 https://engineering.mongodb.com/post/d3-round-two-how-to-blend-html5-canvas-with-svg-to-speed-up-rendering/
+
 https://bocoup.com/blog/d3js-and-canvas
 
 ## github setup
