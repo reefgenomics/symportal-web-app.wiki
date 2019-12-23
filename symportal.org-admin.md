@@ -59,7 +59,10 @@ $ flask run
 The webpage can the be tested at `localhost:5000`
 
 ### production
-I have this git repo cloned on the linode server. I have the Gunicorn setup pointing directly at the sp_app module that is part of the repo. As such, when a change is made to the repo origin/master, this can be merged into the linode version (`git fetch` `git merge origin/master`), the Gunicorn reread and then the changes should be seen at symportal.org.
+I have this git repo cloned on the linode server and on my test AWS server. I have the Gunicorn setup pointing directly at the sp_app module that is part of the repo. As such, when a change is made to the repo origin/master, this can be merged into the remote server's version (`git fetch` `git merge origin/master`), the Gunicorn reread and restart commands should also be made and then the changes should be seen at symportal.org or on the test AWS server.
+
+#### Changes to the database
+Before making changes to the database, the SymPortal.org database should be locked (suspend symportal.org if necessary), the db transferred down to local where changes can be made before passing back up to sp.org. It is important that the SP datadabase is locked so that no changes to user pass word hashes are allowed while the database is being upgraded locally. Database migrations are committed to the repo.
 
 ### Flask primer
 This is an excellent primer for flask:
